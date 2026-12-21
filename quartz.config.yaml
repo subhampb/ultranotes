@@ -174,33 +174,16 @@ plugins:
       localGraph:
         drag: true
         zoom: true
-        depth: 2
-        scale: 1.15
-        repelForce: 0.9
-        centerForce: 0.35
-        linkDistance: 50
-        fontSize: 0.65
-        opacityScale: 1
+        depth: -1
+        scale: 0.9
+        repelForce: 0.7
+        centerForce: 0.3
+        linkDistance: 45
+        fontSize: 0.75
+        opacityScale: 5
         showTags: false
         focusOnHover: true
         enableRadial: false
-      globalGraph:
-        drag: true
-        zoom: true
-        depth: -1
-        scale: 1.0
-        repelForce: 0.8
-        centerForce: 0.25
-        linkDistance: 45
-        fontSize: 0.55
-        opacityScale: 1
-        showTags: false
-        focusOnHover: true
-        enableRadial: true
-    layout:
-      position: beforeBody
-      priority: 15
-      display: all
   - source: "@quartz-community/obsidian-plugin-excalidraw"
     enabled: true
     options:

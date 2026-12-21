@@ -219,3 +219,20 @@ if (!customElements.get("route-announcer")) {
     },
   )
 }
+
+// UltraNotes: reveal graph labels on initial render
+document.addEventListener("nav", () => {
+  if (document.body.dataset.slug === "index") {
+    let attempts = 0;
+    const timer = setInterval(() => {
+      attempts++;
+      const canvas = document.querySelector(".center .graph-container canvas");
+      if (canvas) {
+        canvas.dispatchEvent(new WheelEvent("wheel", { deltaY: -1, deltaMode: 0, bubbles: true, cancelable: true }));
+        clearInterval(timer);
+      } else if (attempts > 40) {
+        clearInterval(timer);
+      }
+    }, 100);
+  }
+});

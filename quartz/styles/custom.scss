@@ -174,7 +174,7 @@ div[style*="direction: row"] {
 /* --------------------------------------------------------------------------
    HOMEPAGE: ONLY GRAPH VIEW IN MAIN AREA (100% Matches Attached Image)
    -------------------------------------------------------------------------- */
-.page[data-slug="index"] {
+body[data-slug="index"] .page {
   max-width: 100vw;
   padding: 0 2rem;
 
@@ -293,7 +293,7 @@ div[style*="direction: row"] {
 /* --------------------------------------------------------------------------
    NOTE PAGES (Clean, focused reading view)
    -------------------------------------------------------------------------- */
-.page:not([data-slug="index"]) {
+body:not([data-slug="index"]) .page {
   max-width: 1380px;
   margin: 0 auto;
   padding: 0 1.5rem;
