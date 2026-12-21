@@ -1,4 +1,4 @@
-﻿# yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
+# yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
 configuration:
   pageTitle: UltraNotes
   pageTitleSuffix: ""
@@ -23,7 +23,7 @@ configuration:
       lightMode:
         light: "#fbfcfd"
         lightgray: "#e9ecef"
-        gray: "#8c959f"
+        gray: "#6b7280"
         darkgray: "#343a40"
         dark: "#0f141c"
         secondary: "#4f46e5"
@@ -32,8 +32,8 @@ configuration:
         textHighlight: "rgba(79, 70, 229, 0.18)"
       darkMode:
         light: "#0b0e14"
-        lightgray: "#181e29"
-        gray: "#626f84"
+        lightgray: "#1e2636"
+        gray: "#8492a6"
         darkgray: "#b5c0d0"
         dark: "#f0f4fc"
         secondary: "#818cf8"
@@ -176,14 +176,128 @@ plugins:
         zoom: true
         depth: -1
         scale: 0.9
-        repelForce: 0.7
+        repelForce: 0.9
         centerForce: 0.3
-        linkDistance: 45
-        fontSize: 0.75
-        opacityScale: 5
+        linkDistance: 60
+        fontSize: 0.72
+        opacityScale: 6
         showTags: false
         focusOnHover: true
         enableRadial: false
+      globalGraph:
+        drag: true
+        zoom: true
+        depth: -1
+        scale: 0.95
+        repelForce: 0.9
+        centerForce: 0.3
+        linkDistance: 60
+        fontSize: 0.75
+        opacityScale: 6
+        showTags: false
+        focusOnHover: true
+        enableRadial: false
+    layout:
+      position: right
+      priority: 10
+  - source: "@quartz-community/search"
+    enabled: true
+    layout:
+      position: left
+      priority: 20
+      group: toolbar
+      groupOptions:
+        grow: true
+  - source: "@quartz-community/backlinks"
+    enabled: true
+    layout:
+      position: right
+      priority: 50
+  - source: "@quartz-community/article-title"
+    enabled: true
+    layout:
+      position: beforeBody
+      priority: 10
+  - source: "@quartz-community/content-meta"
+    enabled: true
+    layout:
+      position: beforeBody
+      priority: 20
+  - source: "@quartz-community/tag-list"
+    enabled: false
+    layout:
+      position: beforeBody
+      priority: 30
+  - source: "@quartz-community/page-title"
+    enabled: true
+    layout:
+      position: left
+      priority: 10
+  - source: "@quartz-community/darkmode"
+    enabled: true
+    layout:
+      position: left
+      priority: 30
+      group: toolbar
+  - source: "@quartz-community/reader-mode"
+    enabled: true
+    layout:
+      position: left
+      priority: 35
+      group: toolbar
+  - source: "@quartz-community/breadcrumbs"
+    enabled: true
+    layout:
+      position: beforeBody
+      priority: 5
+      condition: not-index
+  - source: "@quartz-community/comments"
+    enabled: false
+    options:
+      provider: giscus
+      options: {}
+    layout:
+      position: afterBody
+      priority: 10
+  - source: "@quartz-community/footer"
+    enabled: true
+    options:
+      links:
+        GitHub: https://github.com/subhampb/ultranotes
+    layout:
+      position: footer
+      priority: 50
+  - source: "@quartz-community/recent-notes"
+    enabled: false
+  - source: "@quartz-community/spacer"
+    enabled: true
+    options: {}
+    order: 25
+    layout:
+      position: left
+      priority: 25
+      display: mobile-only
+  - source: "@quartz-community/bases-page"
+    enabled: true
+    options: {}
+    order: 50
+  - source: "@quartz-community/note-properties"
+    enabled: true
+    options:
+      includeAll: false
+      includedProperties:
+        - description
+        - tags
+        - aliases
+      excludedProperties: []
+      hidePropertiesView: true
+      delimiters: ---
+      language: yaml
+    order: 5
+    layout:
+      position: beforeBody
+      priority: 15
+      display: all
   - source: "@quartz-community/obsidian-plugin-excalidraw"
     enabled: true
     options:

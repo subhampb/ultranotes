@@ -226,11 +226,24 @@ document.addEventListener("nav", () => {
     let attempts = 0;
     const timer = setInterval(() => {
       attempts++;
-      const canvas = document.querySelector(".center .graph-container canvas");
-      if (canvas) {
-        canvas.dispatchEvent(new WheelEvent("wheel", { deltaY: -1, deltaMode: 0, bubbles: true, cancelable: true }));
+      const canvas = document.querySelector(".graph-container canvas") as HTMLCanvasElement | null;
+      if (canvas && !canvas.dataset.labelsRevealed) {
+        canvas.dataset.labelsRevealed = "true";
+        const rect = canvas.getBoundingClientRect();
+        setTimeout(() => {
+          canvas.dispatchEvent(
+            new WheelEvent("wheel", {
+              deltaY: -1,
+              deltaMode: 0,
+              clientX: rect.left + rect.width / 2,
+              clientY: rect.top + rect.height / 2,
+              bubbles: true,
+              cancelable: true,
+            })
+          );
+        }, 120);
         clearInterval(timer);
-      } else if (attempts > 40) {
+      } else if (attempts > 50) {
         clearInterval(timer);
       }
     }, 100);
